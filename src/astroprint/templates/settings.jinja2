@@ -15,6 +15,7 @@
         {% endif %}
         <li class="info"><a href="#settings/filament-info">Filament Info</a></li>
         <li class="temperature-presets"><a href="#settings/temperature-presets">Temperature Presets</a></li>
+        <li class="xyz-sender"><a href="#settings/xyz-sender">XYZ Sender</a></li>
         {% if mfDefinition.variant.allow_camera_settings %}
           <li class="heading"><i class="icon-camera"></i> Camera</li>
           <li class="video-stream"><a href="#settings/video-stream">Image/Video</a></li>
@@ -35,6 +36,35 @@
         <li class="software-logs"><a href="#settings/software-logs">Logs</a></li>
         <li class="software-advanced"><a href="#settings/software-advanced">Advanced</a></li>
       </ul>
+    </div>
+
+    <div class="show-for-small zebra xyz-sender">
+      <a href="#settings/xyz-sender"><h1 class="bold" align="center">XYZ Sender</h1></a>
+    </div>
+
+    <div id="xyz-sender" class="settings-page hide">
+      <script type="text/template" id="xyz-sender-settings-page-template">
+        <div class="row">
+          <div class="small-12 columns">
+            <h4 class="bold">XYZ Sender Polling</h4>
+            <label class="bold">
+              Polling Interval (seconds)
+              <input class="xyz-interval" type="number" min="1" step="1" value="<%= interval_s %>">
+            </label>
+            <div class="button-group">
+              <button class="button success xyz-start">Start</button>
+              <button class="button alert xyz-stop">Stop</button>
+              <button class="button xyz-refresh">Refresh</button>
+            </div>
+            <p><strong>Status:</strong> <%= running ? 'Running' : 'Stopped' %></p>
+            <p><strong>Last update:</strong> <%= last_updated || 'n/a' %></p>
+            <% if (last_error) { %>
+              <p class="alert-box alert"><%= last_error %></p>
+            <% } %>
+            <pre class="xyz-sender-data"><%= pretty %></pre>
+          </div>
+        </div>
+      </script>
     </div>
   </div>
   <div class="small-12 medium-7 large-8 columns">

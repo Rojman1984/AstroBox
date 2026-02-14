@@ -42,6 +42,7 @@ from astroprint.api import maintenancemenu as api_astroprint_maintenancemenu
 from astroprint.api import printer as api_astroprint_printer
 from astroprint.api import connection as api_astroprint_connection
 from astroprint.api import files as api_astroprint_files
+from astroprint.api import xyz_sender as api_astroprint_xyz_sender
 from astroprint.cloud import astroprintCloud, AstroPrintCloudNoConnectionException, AstroPrintCloudInsufficientPermissionsException
 from requests import ConnectionError
 

@@ -1,0 +1,8 @@
+id: minimover_v3
+name: XYZ MiniMover V3 Driver
+version: 2.0.0
+min_api_version: 1
+verified: False
+description: Modernized XYZprinting V3 driver with high-speed binary transfer and CRC32 validation.
+providers:
+  - printerComms

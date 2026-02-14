@@ -3088,6 +3088,91 @@ var ResetConfirmDialog = Backbone.View.extend({
 
 /******************************************/
 
+var XYZSenderView = SettingsPage.extend({
+  el: '#xyz-sender',
+  template: null,
+  status: null,
+  events: {
+    'click .xyz-start': 'onStartClicked',
+    'click .xyz-stop': 'onStopClicked',
+    'click .xyz-refresh': 'onRefreshClicked'
+  },
+  show: function()
+  {
+    SettingsPage.prototype.show.apply(this);
+    this.refresh();
+  },
+  refresh: function()
+  {
+    $.getJSON(API_BASEURL + 'xyz/sender', null, _.bind(function(data) {
+      this.status = data;
+      this.render();
+    }, this))
+    .fail(_.bind(function() {
+      noty({text: "Unable to load XYZ sender status.", timeout: 3000});
+    }, this));
+  },
+  render: function()
+  {
+    if (!this.template) {
+      this.template = _.template($("#xyz-sender-settings-page-template").html());
+    }
+
+    var status = this.status || {};
+    var pretty = JSON.stringify(status.snapshot || {}, null, 2);
+
+    this.$el.html(this.template({
+      running: status.running,
+      interval_s: status.interval_s || 5,
+      last_updated: status.last_updated,
+      last_error: status.last_error,
+      pretty: pretty
+    }));
+  },
+  onStartClicked: function(e)
+  {
+    e.preventDefault();
+    var interval = parseFloat(this.$('.xyz-interval').val());
+    $.ajax({
+      url: API_BASEURL + 'xyz/sender/start',
+      type: 'POST',
+      contentType: 'application/json',
+      dataType: 'json',
+      data: JSON.stringify({ interval_s: interval })
+    })
+    .done(_.bind(function(data) {
+      this.status = data;
+      this.render();
+    }, this))
+    .fail(function() {
+      noty({text: "Unable to start XYZ sender polling.", timeout: 3000});
+    });
+  },
+  onStopClicked: function(e)
+  {
+    e.preventDefault();
+    $.ajax({
+      url: API_BASEURL + 'xyz/sender/stop',
+      type: 'POST',
+      contentType: 'application/json',
+      dataType: 'json',
+      data: JSON.stringify({})
+    })
+    .done(_.bind(function(data) {
+      this.status = data;
+      this.render();
+    }, this))
+    .fail(function() {
+      noty({text: "Unable to stop XYZ sender polling.", timeout: 3000});
+    });
+  },
+  onRefreshClicked: function(e)
+  {
+    e.preventDefault();
+    this.refresh();
+  }
+});
+
 var SettingsMenu = Backbone.View.extend({
   el: '#settings-side-bar',
   subviews: null,
@@ -3133,7 +3218,8 @@ var SettingsView = Backbone.View.extend({
       'software-logs': new SoftwareLogsView({ parent: this }),
       'software-advanced': new SoftwareAdvancedView({parent: this}),
       'software-storage': new SoftwareStorageView({parent: this}),
-      'software-license': new SoftwareLicenseView({parent: this})
+      'software-license': new SoftwareLicenseView({parent: this}),
+      'xyz-sender': new XYZSenderView({parent: this})
     };
     this.menu = new SettingsMenu({subviews: this.subviews});
   },

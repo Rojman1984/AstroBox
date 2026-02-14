@@ -1,0 +1,7 @@
+id: com.xyz.sender
+name: XYZ Sender
+version: 1.0.0
+min_api_version: 1
+verified: False
+description: Polling sender for XYZ V3 query data.
+providers: []
